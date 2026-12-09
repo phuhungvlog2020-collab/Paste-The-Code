@@ -18,8 +18,9 @@ void solve() {
         else cntr[x]++;
     }
     for(int i = 1; i <= n; i++){
-        cntl[i] -= min(cntl[i], cntr[i]);
-        cntr[i] -= min(cntl[i], cntr[i]);
+        int mn = min(cntl[i], cntr[i]);
+        cntl[i] -= mn;
+        cntr[i] -= mn;
     }
     int ans = 0, dif = (l >= r) ? (n / 2 - r) : (n / 2 - l);
     if(l >= r){
